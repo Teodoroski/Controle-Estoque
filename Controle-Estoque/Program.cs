@@ -7,9 +7,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<EstoqueContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ConexaoEstoque")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("ConexaoEstoque")));
+
 builder.Services.AddDbContext<PerfilContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ConexaoPerfils")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("ConexaoPerfils")));
 
 builder.Services.AddSession();
 
