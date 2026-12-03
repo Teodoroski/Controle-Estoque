@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Controle_Estoque.ViewModels.RelatorioValorTotalEstoqueViewModel>
+@{
+    ViewData["Title"] = "Relatorio de Produtos";
+}
+<p>Verificar Produtos com Estoque Baixo: <a asp-action="RelatorioEstoqueBaixo">Clique aqui</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Categoria</th>
+            <th>Quantidade</th>
+            <th>Valor Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProdutosPorCategoria.FirstOrDefault()?.Categoria</td>
+                <td>@item.ProdutosPorCategoria.Count()</td>
+                <td>@item.ValorTotal.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+    
+</table>
+
+<h3>Valor total de todo o estoque: </h3>
+
+<h4>@Model.Sum(p => p.ValorTotal).ToString("C")</h4>

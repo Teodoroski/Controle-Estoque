@@ -25,7 +25,7 @@ namespace Controle_Estoque.Controllers
                 .Include(p => p.Categoria)
                 .AsQueryable();
 
-            // Recebe o parâmetro da dashboard de "estoqueBaixo" e faz essa pesquisa e retorna ela.
+            // Recebe o parâmetro da dashboard de "estoqueBaixo" e faz a pesquisa dos itens que tem quantidade menor ou igual a 5 e retorna elas.
             if(estoqueBaixo == true)
             {
                 produtos = produtos.Where(p => p.Quantidade <= 5);

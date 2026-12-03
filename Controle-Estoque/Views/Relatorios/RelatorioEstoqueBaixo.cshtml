@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Controle_Estoque.ViewModels.RelatorioCategoriaEstoqueBaixoViewModel>
+@{
+    ViewData["Title"] = "Relatório de Produtos Estoque Baixo";
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Quantidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NomeProduto</td>
+                <td>@item.Categoria</td>
+                <td>@item.Quantidade</td>
+            </tr>
+        }
+    </tbody>
+</table>
