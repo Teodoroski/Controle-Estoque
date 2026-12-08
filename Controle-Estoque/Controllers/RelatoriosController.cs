@@ -72,5 +72,44 @@ namespace Controle_Estoque.Controllers
 
             return View(produtosPorCategoria);
         }
+
+        [HttpGet]
+        public IActionResult RelatorioPrecoProdutos(bool crescente = true)
+        {
+            //List<RelatorioPrecoProdutosViewModel> produtos = _context.Produtos
+            //    .Include(p => p.Categoria)
+            //    .OrderBy(p => crescente ? p.Preco : -p.Preco)
+            //    .Select(p => new RelatorioPrecoProdutosViewModel
+            //    {
+            //        NomeProduto = p.Nome,
+            //        CategoriaProduto = p.Categoria.Nome,
+            //        PrecoProduto = p.Preco
+            //    }).ToList();
+
+            IQueryable<Produto> consulta = _context.Produtos
+                .Include(p => p.Categoria);
+
+            if (crescente)
+            {
+                consulta = consulta.OrderBy(p => p.Preco);
+            }
+            else
+            {
+                consulta = consulta.OrderByDescending(p => p.Preco);
+            }
+
+
+            List<RelatorioPrecoProdutosViewModel> produtos = consulta
+                .Select(p => new RelatorioPrecoProdutosViewModel
+                {
+                    NomeProduto = p.Nome,
+                    CategoriaProduto = p.Categoria.Nome,
+                    PrecoProduto = p.Preco
+                }).ToList();
+
+            //return View(produtos);
+
+            return View(produtos);
+        }
     }
 }
