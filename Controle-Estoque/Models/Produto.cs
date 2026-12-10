@@ -7,7 +7,7 @@ namespace Controle_Estoque.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "O nome do produto é obrigatório.")]
-        public string Nome { get; set; }
+        public string Nome { get; set; } = string.Empty;
 
         [Range(0, int.MaxValue, ErrorMessage = "A quantidade não pode ser negativa.")]
         public int Quantidade { get; set; }
