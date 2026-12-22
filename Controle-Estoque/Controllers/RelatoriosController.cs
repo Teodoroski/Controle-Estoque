@@ -107,8 +107,6 @@ namespace Controle_Estoque.Controllers
                     PrecoProduto = p.Preco
                 }).ToList();
 
-            //return View(produtos);
-
             return View(produtos);
         }
     }
