@@ -1,37 +1,97 @@
 ﻿@model IEnumerable<Controle_Estoque.ViewModels.RelatorioValorTotalEstoqueViewModel>
+
 @{
-    ViewData["Title"] = "Relatorio de Produtos";
+    ViewData["Title"] = "Relatório de Produtos";
+
+    double valorTotalGeral = Model.Sum(item => item.ValorTotal);
+    int totalCategorias = Model.Count();
+    int quantidadeTotal = Model.Sum(item => item.QuantidadeTotal);
 }
-<p>Verificar Produtos com Estoque Baixo: <a asp-action="RelatorioEstoqueBaixo">Clique aqui</a></p>
-<p>
-    Verificar Relatório de Preço dos Produtos: <a asp-action="RelatorioPrecoProdutos"
-        asp-route-crescente="true">Menor para maior</a>
 
-    <a asp-action="RelatorioPrecoProdutos"
-        asp-route-crescente="false"> Maior para menor</a>
-</p>
+<div class="relatorio-container">
 
-<table class="table table-striped table-hover">
-    <thead>
-        <tr>
-            <th>Categoria</th>
-            <th>Quantidade</th>
-            <th>Valor Total</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.ProdutosPorCategoria.FirstOrDefault()?.Categoria</td>
-                <td>@item.ProdutosPorCategoria.Count()</td>
-                <td>@item.ValorTotal.ToString("C")</td>
-            </tr>
-        }
-    </tbody>
+    <div class="relatorio-header">
+        <div>
+            <h2>Relatório de Produtos</h2>
+            <p>Visão geral do valor e quantidade de produtos por categoria.</p>
+        </div>
+    </div>
+
+    <div class="relatorio-cards">
+
+        <div class="relatorio-card">
+            <div class="card-icon">💰</div>
+            <div>
+                <span>Valor total do estoque</span>
+                <h3>@valorTotalGeral.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</h3>
+            </div>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="card-icon">📦</div>
+            <div>
+                <span>Total de categorias</span>
+                <h3>@totalCategorias</h3>
+            </div>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="card-icon">🛒</div>
+            <div>
+                <span>Quantidade total em estoque</span>
+                <h3>@quantidadeTotal</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="relatorio-tabela-container">
+
+        <div class="tabela-header">
+            <h3>Estoque por categoria</h3>
+            <span>Detalhamento das categorias</span>
+        </div>
+
+        <table class="relatorio-tabela">
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    <th>Quantidade total</th>
+                    <th>Valor total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Categoria</td>
+                        <td>@item.QuantidadeTotal</td>
+                        <td>@item.ValorTotal.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
     
-</table>
+    <div class="relatorio-tabela-container">
+        <div class="tabela-header">
+            <h3>Outros relatórios</h3>
+            <span>Consulte outras informações do estoque.</span>
+        </div>
 
-<h3>Valor total de todo o estoque: </h3>
-
-<h4>@Model.Sum(p => p.ValorTotal).ToString("C")</h4>
+        <div class="relatorio-links">
+            <a asp-controller="Relatorios"
+               asp-action="RelatorioEstoqueBaixo">
+                Estoque baixo
+            </a>
+            <br />
+            <a asp-controller="Relatorios"
+               asp-action="RelatorioPrecoProdutos">
+                Preço dos produtos
+            </a>
+        </div>
+    </div>
+</div>

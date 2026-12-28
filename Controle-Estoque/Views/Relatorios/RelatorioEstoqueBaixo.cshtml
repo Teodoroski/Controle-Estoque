@@ -1,24 +1,92 @@
 ﻿@model IEnumerable<Controle_Estoque.ViewModels.RelatorioCategoriaEstoqueBaixoViewModel>
+
 @{
-    ViewData["Title"] = "Relatório de Produtos Estoque Baixo";
+    ViewData["Title"] = "Relatório de Produtos com Estoque Baixo";
+
+    int produtosSemEstoque = Model.Count(p => p.Quantidade == 0);
+    int produtosCriticos = Model.Count(p => p.Quantidade >= 1 && p.Quantidade <= 2);
+    int produtosEstoqueBaixo = Model.Count(p => p.Quantidade >= 3 && p.Quantidade <= 5);
 }
 
-<table class="table table-striped table-hover">
-    <thead>
-        <tr>
-            <th>Produto</th>
-            <th>Categoria</th>
-            <th>Quantidade</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.NomeProduto</td>
-                <td>@item.Categoria</td>
-                <td>@item.Quantidade</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="relatorio-container">
+
+    <div class="relatorio-header">
+        <h2>Relatório de Estoque Baixo</h2>
+        <p>Acompanhe os produtos que precisam de reposição.</p>
+    </div>
+
+    <div class="relatorio-cards">
+
+        <div class="relatorio-card">
+            <div class="card-icon">🚫</div>
+            <div>
+                <span>Produtos sem estoque</span>
+                <h3>@produtosSemEstoque</h3>
+            </div>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="card-icon">⚠️</div>
+            <div>
+                <span>Produtos críticos</span>
+                <h3>@produtosCriticos</h3>
+            </div>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="card-icon">📦</div>
+            <div>
+                <span>Estoque baixo</span>
+                <h3>@produtosEstoqueBaixo</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="relatorio-tabela-container">
+
+        <div class="tabela-header">
+            <h3>Produtos que precisam de atenção</h3>
+            <span>Produtos com até 5 unidades em estoque</span>
+        </div>
+
+        <table class="relatorio-tabela">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Quantidade</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NomeProduto</td>
+                        <td>@item.Categoria</td>
+                        <td>@item.Quantidade</td>
+
+                        <td>
+                            @if (item.Quantidade == 0)
+                            {
+                                <span class="badge bg-danger">Sem estoque</span>
+                            }
+                            else if (item.Quantidade <= 2)
+                            {
+                                <span class="badge bg-warning text-dark">Crítico</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info text-dark">Estoque baixo</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

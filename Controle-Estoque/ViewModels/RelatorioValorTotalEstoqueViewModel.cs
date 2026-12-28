@@ -2,7 +2,9 @@
 {
     public class RelatorioValorTotalEstoqueViewModel
     {
-        public List<RelatorioCategoriaViewModel> ProdutosPorCategoria { get; set; } = new();
+        public string Categoria { get; set; } = string.Empty;
+
+        public int QuantidadeTotal { get; set; }
 
         public double ValorTotal { get; set; }
     }

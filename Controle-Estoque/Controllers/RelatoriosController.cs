@@ -21,17 +21,12 @@ namespace Controle_Estoque.Controllers
         public IActionResult RelatorioProdutos()
         {
             List<RelatorioValorTotalEstoqueViewModel> produtosPorCategoria = _context.Produtos
-                .Include(p => p.Categoria)
-                .GroupBy(p => p.Categoria)
+                .GroupBy(p => p.Categoria.Nome)
                 .Select(grupo => new RelatorioValorTotalEstoqueViewModel
                 {
-                    ProdutosPorCategoria = grupo.Select(p => new RelatorioCategoriaViewModel
-                    {
-                        Categoria = p.Categoria.Nome,
-                        Quantidade = p.Quantidade
-                    }).ToList(),
-
-                    ValorTotal = grupo.Sum(p => p.Preco * p.Quantidade)
+                    Categoria = grupo.Key,
+                    QuantidadeTotal = grupo.Sum(p => p.Quantidade),
+                    ValorTotal = grupo.Sum(p => p.Quantidade * p.Preco)
                 }).ToList();
 
             return View(produtosPorCategoria);
@@ -43,6 +38,8 @@ namespace Controle_Estoque.Controllers
              List<RelatorioCategoriaEstoqueBaixoViewModel> produtos = _context.Produtos.
                 Include(p => p.Categoria)
                 .Where(p => p.Quantidade <= 5)
+                .OrderBy(p => p.Quantidade)
+                .ThenBy(p => p.Nome)
                 .Select(grupo => new RelatorioCategoriaEstoqueBaixoViewModel
                 {
                     NomeProduto = grupo.Nome,
@@ -52,25 +49,6 @@ namespace Controle_Estoque.Controllers
                 .ToList();
 
             return View(produtos);
-        }
-
-        [HttpGet]
-        public IActionResult RelatorioValorTotalEstoque()
-        {
-            List<RelatorioValorTotalEstoqueViewModel> produtosPorCategoria = _context.Produtos
-                .Include(p => p.Categoria)
-                .GroupBy(p => p.Categoria)
-                .Select(grupo => new RelatorioValorTotalEstoqueViewModel
-                {
-                    ProdutosPorCategoria = grupo.Select(p => new RelatorioCategoriaViewModel
-                    {
-                        Categoria = p.Categoria.Nome,
-                        Quantidade = p.Quantidade
-                    }).ToList(),
-                    ValorTotal = grupo.Sum(p => p.Preco * p.Quantidade)
-                }).ToList();
-
-            return View(produtosPorCategoria);
         }
 
         [HttpGet]
