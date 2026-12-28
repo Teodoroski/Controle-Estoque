@@ -1,0 +1,15 @@
+<Project>
+	<PropertyGroup>
+		<DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+		<BaseIntermediateOutputPath>obj\Windows\</BaseIntermediateOutputPath>
+		<BaseOutputPath>bin\Windows\</BaseOutputPath>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+		<BaseIntermediateOutputPath>obj/Linux/</BaseIntermediateOutputPath>
+		<BaseOutputPath>bin/Linux/</BaseOutputPath>
+	</PropertyGroup>
+</Project>
